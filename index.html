@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¿Me quieres?</title>
+    <style>
+        /* ESTO CENTRA TODO EL CONTENIDO EN LA PANTALLA */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh; /* Ocupa todo el alto de la pantalla */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrado horizontal estricto */
+            justify-content: center; /* Centrado vertical estricto */
+            background-color: #ffeef8;
+            font-family: sans-serif;
+            overflow: hidden; /* Evita que salgan barras de scroll */
+            text-align: center;
+        }
+
+        /* ESTO ASEGURA QUE EL CONTENEDOR DE LA PREGUNTA ESTÉ CENTRADO */
+        #contenido-pregunta {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centra horizontalmente el contenido interno */
+            justify-content: center; /* Centra verticalmente el contenido interno */
+            width: 100%; /* Ocupa todo el ancho */
+        }
+
+        /* ESTO ES LO QUE ESTABA DESCENTRADOS. ESTILOS DE LA IMAGEN/EMOJI */
+        #foto-reemplazo {
+            width: 180px;
+            height: 180px;
+            background-color: white;
+            border-radius: 50%; /* Hace el círculo perfecto */
+            display: flex;
+            align-items: center; /* Centra el emoji dentro del círculo */
+            justify-content: center; /* Centra el emoji dentro del círculo */
+            font-size: 80px; /* Tamaño del emoji */
+            margin-bottom: 20px; /* Espacio con el título */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 5px solid #ff4d6d;
+            transition: all 0.3s ease;
+            
+            /* FORZAMOS EL CENTRADO DE LA IMAGEN EN SÍ MISMA */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 { color: #d63384; font-size: 2rem; margin-top: 10px; margin-bottom: 30px; }
+
+        .botones {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #btn-si { background-color: #ff4d6d; color: white; transition: transform 0.2s; }
+        #btn-no { background-color: #adb5bd; color: white; }
+
+        /* ESTILO PARA EL MENSAJE FINAL (CUANDO GANA) */
+        #mensaje-final { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="contenido-pregunta">
+        <div id="foto-reemplazo">🤔</div>
+        <h1>¿Wendy me quieres?</h1> <div class="botones">
+            <button id="btn-si">Sí</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <div id="mensaje-final">
+        <div style="font-size: 100px;">🥰</div>
+        <h1>¡SABÍA QUE SÍ!</h1>
+        <h1>YO NO WEEE JAJAJA</h1>
+        <div style="font-size: 50px;">💖✨</div>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btn-si');
+        const btnNo = document.getElementById('btn-no');
+        const foto = document.getElementById('foto-reemplazo');
+        const contPregunta = document.getElementById('contenido-pregunta');
+        const contExito = document.getElementById('mensaje-final');
+
+        let escala = 1;
+        let indice = 0;
+
+        // Lista de Emojis que cambiarán en lugar de fotos
+        const emojis = ["🤨", "🥺", "😢", "😭", "💔", "🤡"];
+        const frases = ["¿Segura?", "¡Di que sí!", "Piénsalo bien", "No me digas no", "Ándaleee", "¡DALE AL SÍ!"];
+
+        function huir() {
+            // 1. Mover el botón No a posición fija al primer toque
+            btnNo.style.position = 'fixed';
+            
+            // Coordenadas aleatorias dentro de la pantalla
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+
+            // 2. Agrandar el botón Sí
+            escala += 0.4;
+            btnSi.style.transform = `scale(${escala})`;
+
+            // 3. Cambiar el Emoji y el Texto (si quedan elementos)
+            if(indice < emojis.length) {
+                foto.innerText = emojis[indice];
+                btnSi.innerText = frases[indice];
+                indice++;
+            }
+        }
+
+        // --- EVENTOS (MOVIMIENTO AL INTENTAR TOCAR) ---
+        // Detectar toque en celulares (es el más efectivo para evitar el clic)
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evitar que el toque se registre como clic
+            huir();
+        });
+
+        // Detectar mouse sobre el botón (para PC)
+        btnNo.addEventListener('mouseover', huir);
+
+        // Detectar clic (por si acaso)
+        btnNo.addEventListener('click', huir);
+
+        // --- EVENTO DE VICTORIA (AL CLIC EN SÍ) ---
+        btnSi.addEventListener('click', () => {
+            contPregunta.style.display = 'none';
+            contExito.style.display = 'block';
+            document.body.style.backgroundColor = '#fff'; // Fondo blanco final
+        });
+    </script>
+</body>
+</html>
